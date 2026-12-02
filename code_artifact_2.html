@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نباتات مصر | دليلك الشامل للزراعة والعناية بالنباتات</title>
+    <!-- استيراد خط القاهرة (Cairo) وتجول (Tajawal) من خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        botanical: {
+                            cream: '#F9F8F4',
+                            sand: '#EFECE6',
+                            sage: '#E2E8DF',
+                            light: '#84A98C',
+                            primary: '#2D6A4F',
+                            dark: '#1B4332',
+                            terracotta: '#D4A373',
+                            earth: '#5C4D3C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-botanical-cream text-botanical-dark font-sans antialiased selection:bg-botanical-primary selection:text-white min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-botanical-sand sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- الشعار -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-botanical-primary flex items-center justify-center text-white shadow-md">
+                    <!-- أيقونة نبتة SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold text-botanical-dark tracking-tight">نباتات مصر</h1>
+                    <p class="text-xs text-botanical-earth font-medium">دليلك المبسط للزراعة في المناخ المصري</p>
+                </div>
+            </div>
+
+            <!-- إحصائية سريعة وزر وضع المدير -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر التبديل بين العربية والإنجليزية -->
+                <button id="lang-toggle-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm bg-botanical-sage/70 text-botanical-dark hover:bg-botanical-primary hover:text-white border border-botanical-light/30" title="Switch Language / تغيير اللغة">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                    </svg>
+                    <span id="lang-btn-text">EN</span>
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2 bg-botanical-sage/60 px-4 py-2 rounded-full text-sm font-semibold text-botanical-dark">
+                    <span class="w-2.5 h-2.5 rounded-full bg-botanical-primary animate-pulse"></span>
+                    <span id="plants-count">10 نباتات محلية ومناسبة</span>
+                </div>
+
+                <!-- زر وضع المدير -->
+                <button id="manager-toggle-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm transition-all shadow-sm bg-botanical-sand/80 text-botanical-dark hover:bg-botanical-primary hover:text-white border border-botanical-light/30">
+                    <svg id="manager-lock-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span id="manager-btn-text">وضع المدير</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- شريط أدوات المدير (يظهر فقط عند تفعيل وضع المدير) -->
+    <div id="manager-toolbar" class="hidden bg-botanical-dark text-white border-b border-botanical-primary/40 shadow-md transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <span class="flex h-3 w-3 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span class="font-extrabold text-sm sm:text-base text-emerald-300">لوحة تحكم المدير مفعلة</span>
+                <span id="active-token-badge" class="hidden md:inline-block text-xs bg-white/10 px-2.5 py-0.5 rounded-md font-mono text-botanical-cream/90"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- إضافة نبات -->
+                <button id="open-add-plant-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-botanical-dark font-extrabold text-xs sm:text-sm transition-colors shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span>إضافة نبات جديد</span>
+                </button>
+
+                <!-- إدارة التوكنات -->
+                <button id="open-tokens-modal-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-colors">
+                    <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                    </svg>
+                    <span>التوكنات الكلاسيكية</span>
+                </button>
+
+                <!-- زر تغيير كلمة المرور السرية للبحث -->
+                <button id="open-password-modal-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-colors" title="تعديل كلمة مرور وضع المدير">
+                    <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span>كلمة مرور البحث</span>
+                </button>
+
+                <!-- تصدير JSON -->
+                <button id="export-json-btn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-colors" title="تحميل قاعدة البيانات كملف plants.json">
+                    <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>تصدير JSON</span>
+                </button>
+
+                <!-- استيراد JSON -->
+                <label for="import-json-input" class="cursor-pointer flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm transition-colors" title="استيراد بيانات من ملف plants.json">
+                    <svg class="w-4 h-4 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <span>استيراد JSON</span>
+                    <input type="file" id="import-json-input" accept=".json,application/json" class="hidden">
+                </label>
+
+                <!-- استعادة الافتراضي -->
+                <button id="reset-db-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-bold text-xs transition-colors" title="استعادة البيانات الأصلية">
+                    <span>الافتراضي</span>
+                </button>
+
+                <!-- خروج من وضع المدير -->
+                <button id="logout-manager-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-600 text-rose-200 hover:text-white font-bold text-xs sm:text-sm transition-colors">
+                    <span>خروج</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- القسم الترحيبي والبحث (Hero & Search Section) -->
+    <section class="bg-gradient-to-b from-botanical-sage/50 to-botanical-cream pt-10 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-botanical-primary/10 text-botanical-primary text-sm font-bold mb-3">
+                ازرع بيدك • جنة خضراء في منزلك
+            </span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-botanical-dark mb-4 leading-tight">
+                اكتشف أفضل النباتات للزراعة في <span class="text-botanical-primary">مصر</span>
+            </h2>
+            <p class="text-base sm:text-lg text-botanical-earth max-w-2xl mx-auto mb-8 leading-relaxed">
+                تعرف على مواسم الزراعة، نوع التربة، وطرق الري والعناية لأشهر الخضروات، الفواكه، الأعشاب العطرية، ونباتات الزينة التي تزدهر في أرض مصر.
+            </p>
+
+            <!-- شريط البحث -->
+            <div class="relative max-w-xl mx-auto mb-8">
+                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-botanical-earth/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="ابحث عن نبات (مثال: طماطم، نعناع، مانجو، صبار)..." 
+                    class="w-full pr-12 pl-10 py-4 bg-white border-2 border-botanical-sand rounded-2xl text-botanical-dark placeholder-botanical-earth/50 focus:outline-none focus:border-botanical-primary shadow-sm transition-all text-base"
+                >
+                <button id="clear-search" class="hidden absolute inset-y-0 left-0 pl-4 flex items-center text-botanical-earth/60 hover:text-botanical-dark">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- أزرار تصفية الفئات (Category Filters) -->
+            <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                <button data-category="الكل" class="filter-btn active px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-sm bg-botanical-primary text-white">
+                    الكل
+                </button>
+                <button data-category="خضروات" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    خضروات
+                </button>
+                <button data-category="فواكه" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    فواكه
+                </button>
+                <button data-category="أعشاب عطرية" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    أعشاب عطرية
+                </button>
+                <button data-category="نباتات زينة" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    نباتات زينة
+                </button>
+                <button data-category="صباريات" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    صباريات
+                </button>
+                <button data-category="محاصيل" class="filter-btn px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-botanical-earth hover:bg-botanical-sage border border-botanical-sand">
+                    محاصيل
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي: شبكة بطاقات النباتات -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- رسالة في حالة عدم وجود نتائج بحث -->
+        <div id="no-results" class="hidden text-center py-16 bg-white rounded-3xl border border-botanical-sand p-8 max-w-lg mx-auto">
+            <div class="w-16 h-16 bg-botanical-sage rounded-full flex items-center justify-center mx-auto mb-4 text-botanical-primary">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-botanical-dark mb-2">لم نجد نباتاً بهذا الاسم</h3>
+            <p class="text-botanical-earth text-sm mb-6">جرب البحث بكلمة أخرى أو اختر "الكل" لعرض جميع النباتات المتاحة.</p>
+            <button id="reset-filters-btn" class="px-6 py-2.5 bg-botanical-primary text-white rounded-xl font-bold text-sm hover:bg-botanical-dark transition-colors">
+                عرض جميع النباتات
+            </button>
+        </div>
+
+        <!-- شبكة البطاقات -->
+        <div id="plants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات هنا عبر JavaScript -->
+        </div>
+    </main>
+
+    <!-- النافذة المنبثقة لتفاصيل النبات (Plant Details Modal) -->
+    <div id="plant-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- الخلفية المعتمة -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-botanical-dark/60 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- حاوية النافذة -->
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-2xl transform overflow-hidden rounded-3xl bg-botanical-cream shadow-2xl transition-all border border-botanical-sand">
+                
+                <!-- زر الإغلاق العلوي -->
+                <button id="close-modal-btn" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 text-botanical-dark hover:bg-botanical-primary hover:text-white flex items-center justify-center shadow-md transition-colors" aria-label="إغلاق">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <!-- صورة النبات في النافذة -->
+                <div class="relative h-60 sm:h-72 w-full bg-botanical-sage overflow-hidden">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-4 right-6 left-6 text-white">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span id="modal-category" class="inline-block px-3 py-1 rounded-lg bg-botanical-primary text-xs font-bold">
+                                الفئة
+                            </span>
+                            <span id="modal-scientific" class="inline-block px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-sm text-xs font-mono italic text-botanical-cream/90">
+                                Scientific Name
+                            </span>
+                        </div>
+                        <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold">اسم النبات</h3>
+                    </div>
+                </div>
+
+                <!-- محتوى تفاصيل الزراعة -->
+                <div class="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
+                    <!-- نبذة عامة -->
+                    <p id="modal-description" class="text-botanical-earth text-base leading-relaxed bg-white p-4 rounded-2xl border border-botanical-sand">
+                        وصف النبات...
+                    </p>
+
+                    <!-- شبكة المعلومات الأساسية (الموسم، الشمس، الري، التربة، مدة الحصاد) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- موسم الزراعة -->
+                        <div class="bg-white p-4 rounded-2xl border border-botanical-sand flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-botanical-earth/70 mb-1">موسم الزراعة في مصر</h4>
+                                <p id="modal-season" class="text-sm font-bold text-botanical-dark"></p>
+                            </div>
+                        </div>
+
+                        <!-- التعرض للشمس -->
+                        <div class="bg-white p-4 rounded-2xl border border-botanical-sand flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-botanical-earth/70 mb-1">الإضاءة والحرارة</h4>
+                                <p id="modal-sun" class="text-sm font-bold text-botanical-dark"></p>
+                            </div>
+                        </div>
+
+                        <!-- الري -->
+                        <div class="bg-white p-4 rounded-2xl border border-botanical-sand flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 14.66V20a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2h2.5"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-botanical-earth/70 mb-1">احتياجات الري</h4>
+                                <p id="modal-water" class="text-sm font-bold text-botanical-dark"></p>
+                            </div>
+                        </div>
+
+                        <!-- التربة المناسبة -->
+                        <div class="bg-white p-4 rounded-2xl border border-botanical-sand flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-botanical-earth/70 mb-1">نوع التربة</h4>
+                                <p id="modal-soil" class="text-sm font-bold text-botanical-dark"></p>
+                            </div>
+                        </div>
+
+                        <!-- مدة الحصاد / النمو -->
+                        <div class="bg-white p-4 rounded-2xl border border-botanical-sand flex items-start gap-3 sm:col-span-2">
+                            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-botanical-earth/70 mb-1">مدة النمو / الحصاد المتوقعة</h4>
+                                <p id="modal-harvest" class="text-sm font-bold text-botanical-dark"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- خطوات وطريقة الزراعة -->
+                    <div class="bg-botanical-sage/60 p-5 rounded-2xl border border-botanical-light/30">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-botanical-primary text-white flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                                </svg>
+                            </span>
+                            <h4 class="text-lg font-extrabold text-botanical-dark">خطوات الزراعة بالتفصيل</h4>
+                        </div>
+                        <div id="modal-howToPlant" class="text-botanical-dark/90 text-sm sm:text-base leading-relaxed">
+                            تفاصيل طريقة الزراعة...
+                        </div>
+                    </div>
+
+                    <!-- نصيحة ذهبية للمزارع المصري -->
+                    <div id="modal-tip-box" class="bg-amber-50 p-4 rounded-2xl border border-amber-200 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-400/30 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-amber-800 mb-1">نصيحة ذهبية للمزارع المصري</h4>
+                            <p id="modal-tip" class="text-sm text-amber-950 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تذييل النافذة -->
+                <div class="bg-white px-6 py-4 border-t border-botanical-sand flex items-center justify-between">
+                    <button id="modal-edit-shortcut-btn" class="hidden px-4 py-2 bg-botanical-sage hover:bg-botanical-light/40 text-botanical-dark font-bold rounded-xl transition-colors text-sm">
+                        تعديل هذا النبات
+                    </button>
+                    <button id="modal-done-btn" class="mr-auto px-6 py-2.5 bg-botanical-primary hover:bg-botanical-dark text-white font-bold rounded-xl transition-colors text-sm">
+                        حسناً، فهمت
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. نافذة تسجيل الدخول لوضع المدير عبر التوكن الكلاسيكي (Classic Token Auth Modal) -->
+    <div id="token-auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-botanical-dark/70 backdrop-blur-sm" id="auth-modal-backdrop"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-md rounded-3xl bg-botanical-cream p-6 sm:p-8 shadow-2xl border border-botanical-sand">
+                <button id="close-auth-modal" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white text-botanical-dark hover:bg-botanical-sage flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <div class="w-14 h-14 rounded-2xl bg-botanical-primary text-white flex items-center justify-center mb-4 shadow-md">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                    </svg>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-botanical-dark mb-1">تفعيل وضع المدير</h3>
+                <p class="text-sm text-botanical-earth mb-5">أدخل التوكن الكلاسيكي (Classic Token) أو كلمة المرور السرية للوصول إلى إدارة النباتات وتعديل ملف JSON.</p>
+
+                <!-- تلميح بالتوكن الافتراضي التجريبي -->
+                <div class="bg-botanical-sage/70 border border-botanical-light/40 rounded-2xl p-3.5 mb-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold text-botanical-dark">التوكن الافتراضي للتجربة:</span>
+                        <button type="button" id="copy-demo-token-btn" class="text-xs font-bold text-botanical-primary hover:underline flex items-center gap-1">
+                            <span>نسخ ولصق</span>
+                        </button>
+                    </div>
+                    <code class="block text-sm font-mono font-bold text-botanical-dark bg-white/80 px-3 py-1.5 rounded-lg border border-botanical-sand select-all text-left" dir="ltr">EGYPT-PLANT-2026</code>
+                </div>
+
+                <form id="token-auth-form" class="space-y-4">
+                    <div>
+                        <label for="token-input" class="block text-xs font-bold text-botanical-dark mb-1.5">رمز التوكن أو كلمة المرور</label>
+                        <input type="text" id="token-input" dir="ltr" placeholder="EGYPT-PLANT-2026" required class="w-full px-4 py-3 rounded-xl bg-white border-2 border-botanical-sand focus:border-botanical-primary focus:outline-none font-mono text-sm text-left">
+                    </div>
+                    <p id="token-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+                        الرمز المدخل غير صحيح أو تم إلغاؤه.
+                    </p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-botanical-primary hover:bg-botanical-dark text-white font-extrabold text-sm transition-colors shadow-md">
+                        دخول لوحة المدير
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. نافذة إدارة التوكنات الكلاسيكية والروابط المباشرة (Classic Tokens Management Modal) -->
+    <div id="tokens-manage-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-botanical-dark/70 backdrop-blur-sm" id="tokens-modal-backdrop"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-xl rounded-3xl bg-botanical-cream p-6 sm:p-8 shadow-2xl border border-botanical-sand">
+                <button id="close-tokens-modal" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white text-botanical-dark hover:bg-botanical-sage flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <h3 class="text-2xl font-extrabold text-botanical-dark mb-1">إدارة التوكنات الكلاسيكية</h3>
+                <p class="text-sm text-botanical-earth mb-5">أنشئ توكنات وصول جديدة أو انسخ رابط الدخول المباشر (<code dir="ltr" class="text-xs bg-white px-1.5 py-0.5 rounded">?token=...</code>) لفتح وضع المدير تلقائياً.</p>
+
+                <!-- نموذج إنشاء توكن جديد -->
+                <form id="create-token-form" class="flex flex-col sm:flex-row gap-2 mb-6">
+                    <input type="text" id="new-token-label" placeholder="وصف التوكن (مثال: مشرف المشتل)" required class="flex-grow px-4 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-botanical-primary hover:bg-botanical-dark text-white font-bold text-sm shrink-0 transition-colors">
+                        + توليد توكن جديد
+                    </button>
+                </form>
+
+                <!-- قائمة التوكنات النشطة -->
+                <div class="space-y-3 max-h-72 overflow-y-auto pr-1" id="tokens-list-container">
+                    <!-- يتم تعبئتها عبر JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة إضافة / تعديل نبات (Add / Edit Plant Modal) -->
+    <div id="plant-form-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-botanical-dark/70 backdrop-blur-sm" id="form-modal-backdrop"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-3xl rounded-3xl bg-botanical-cream shadow-2xl border border-botanical-sand overflow-hidden">
+                <!-- رأس النموذج -->
+                <div class="bg-botanical-dark text-white px-6 py-4 flex items-center justify-between">
+                    <h3 id="plant-form-title" class="text-xl font-extrabold">إضافة نبات جديد إلى قاعدة البيانات</h3>
+                    <button id="close-form-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- جسم النموذج -->
+                <form id="plant-crud-form" class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+                    <input type="hidden" id="form-plant-id">
+
+                    <!-- الصف الأول: الاسم بالعربية والعلمية والتصنيف -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">الاسم بالعربية *</label>
+                            <input type="text" id="form-name" required placeholder="مثال: ملوخية بلدي" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">الاسم العلمي (اختياري)</label>
+                            <input type="text" id="form-scientific" dir="ltr" placeholder="Corchorus olitorius" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm font-mono text-left">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">التصنيف *</label>
+                            <select id="form-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm font-bold">
+                                <option value="خضروات">خضروات</option>
+                                <option value="فواكه">فواكه</option>
+                                <option value="أعشاب عطرية">أعشاب عطرية</option>
+                                <option value="نباتات زينة">نباتات زينة</option>
+                                <option value="صباريات">صباريات</option>
+                                <option value="محاصيل">محاصيل</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- قسم الصورة والمعاينة الفورية + صور جاهزة للاختيار السريع -->
+                    <div class="bg-white p-4 rounded-2xl border border-botanical-sand space-y-3">
+                        <div class="flex flex-col sm:flex-row gap-4 items-start">
+                            <div class="flex-grow w-full">
+                                <label class="block text-xs font-bold text-botanical-dark mb-1">رابط الصورة (URL) *</label>
+                                <input type="url" id="form-image" dir="ltr" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-botanical-cream border border-botanical-sand focus:border-botanical-primary focus:outline-none text-xs font-mono text-left">
+                                <p class="text-[11px] text-botanical-earth mt-1">يمكنك لصق رابط صورة مباشر أو اختيار إحدى الصور الجاهزة بالأسفل:</p>
+                            </div>
+                            <div class="w-full sm:w-28 h-24 rounded-xl bg-botanical-sage overflow-hidden border border-botanical-sand shrink-0">
+                                <img id="form-image-preview" src="https://placehold.co/400x300/2D6A4F/F9F8F4?text=معاينة" alt="معاينة الصورة" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+
+                        <!-- أزرار صور سريعة جاهزة -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <span class="text-xs font-bold text-botanical-earth">صور سريعة:</span>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">خضروات</button>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">فواكه</button>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">أعشاب</button>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">زهور وزينة</button>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">صباريات</button>
+                            <button type="button" data-preset-img="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=800&q=80" class="preset-img-btn text-xs px-2.5 py-1 rounded-lg bg-botanical-sage/70 hover:bg-botanical-primary hover:text-white transition-colors font-semibold">محاصيل</button>
+                        </div>
+                    </div>
+
+                    <!-- نبذة مختصرة -->
+                    <div>
+                        <label class="block text-xs font-bold text-botanical-dark mb-1">نبذة مختصرة عن النبات *</label>
+                        <textarea id="form-description" rows="2" required placeholder="وصف مبسط للنبات ومميزاته في المناخ المصري..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <!-- ظروف الزراعة في مصر -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">موسم الزراعة في مصر *</label>
+                            <input type="text" id="form-season" required placeholder="مثال: الربيع والصيف (مارس - أغسطس)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">الإضاءة والحرارة *</label>
+                            <input type="text" id="form-sun" required placeholder="مثال: شمس كاملة (6 ساعات يومياً)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">احتياجات الري *</label>
+                            <input type="text" id="form-water" required placeholder="مثال: منتظم كل يومين في الصيف" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">نوع التربة المناسبة *</label>
+                            <input type="text" id="form-soil" required placeholder="مثال: تربة طينية خفيفة جيدة الصرف" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-botanical-dark mb-1">مدة النمو / الحصاد المتوقعة *</label>
+                            <input type="text" id="form-harvest" required placeholder="مثال: 45 إلى 60 يوماً من الزراعة" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <!-- خطوات الزراعة -->
+                    <div>
+                        <label class="block text-xs font-bold text-botanical-dark mb-1">خطوات الزراعة بالتفصيل (اكتب كل خطوة في سطر جديد) *</label>
+                        <textarea id="form-howToPlant" rows="4" required placeholder="1. جهز الأصيص والتربة المناسبة.&#10;2. اغرس البذور على عمق 1 سم.&#10;3. اروِ التربة برفق وضعها في مكان مشمس." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- نصيحة ذهبية -->
+                    <div>
+                        <label class="block text-xs font-bold text-botanical-dark mb-1">نصيحة ذهبية للمزارع المصري</label>
+                        <input type="text" id="form-tip" placeholder="مثال: تجنب الري وقت الظهيرة في صيف مصر الحار لتفادي احتراق الجذور." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm">
+                    </div>
+
+                    <!-- أزرار الحفظ والإلغاء -->
+                    <div class="pt-3 border-t border-botanical-sand flex items-center justify-end gap-3">
+                        <button type="button" id="cancel-form-btn" class="px-5 py-2.5 rounded-xl bg-white border border-botanical-sand text-botanical-earth font-bold text-sm hover:bg-botanical-sand/50">
+                            إلغاء
+                        </button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-botanical-primary hover:bg-botanical-dark text-white font-extrabold text-sm shadow-md transition-colors">
+                            حفظ النبات في JSON
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3.5 نافذة إدارة كلمة المرور السرية لوضع المدير عبر البحث (Secret Search Password Modal) -->
+    <div id="password-manage-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-botanical-dark/70 backdrop-blur-sm" id="password-modal-backdrop"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-md rounded-3xl bg-botanical-cream p-6 sm:p-8 shadow-2xl border border-botanical-sand">
+                <button id="close-password-modal" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white text-botanical-dark hover:bg-botanical-sage flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+                <div class="w-12 h-12 rounded-2xl bg-botanical-primary text-white flex items-center justify-center mb-4 shadow-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-botanical-dark mb-1">كلمة المرور السرية في البحث</h3>
+                <p class="text-xs sm:text-sm text-botanical-earth mb-4 leading-relaxed">
+                    يمكنك كتابة كلمة المرور هذه (أو أي توكن كلاسيكي) مباشرة داخل <strong>شريط البحث الرئيسي</strong> لتفعيل وضع المدير فوراً.
+                </p>
+
+                <div class="bg-botanical-sage/70 border border-botanical-light/40 rounded-2xl p-3 mb-5">
+                    <span class="block text-[11px] font-bold text-botanical-earth mb-1">كلمات المرور الافتراضية النشطة دائماً:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <code class="text-xs font-mono font-bold text-botanical-dark bg-white px-2.5 py-1 rounded-lg border border-botanical-sand" dir="ltr">admin2026</code>
+                        <code class="text-xs font-bold text-botanical-dark bg-white px-2.5 py-1 rounded-lg border border-botanical-sand">مصر2026</code>
+                    </div>
+                </div>
+
+                <form id="update-password-form" class="space-y-4">
+                    <div>
+                        <label for="custom-manager-password-input" class="block text-xs font-bold text-botanical-dark mb-1.5">كلمة المرور المخصصة الحالية</label>
+                        <input type="text" id="custom-manager-password-input" placeholder="اكتب كلمة مرور مخصصة..." required class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-botanical-sand focus:border-botanical-primary focus:outline-none text-sm font-bold">
+                    </div>
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-botanical-primary hover:bg-botanical-dark text-white font-extrabold text-sm transition-colors shadow-md">
+                        حفظ كلمة المرور المخصصة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة تأكيد الحذف أو الاستعادة المخصصة (Custom Confirmation Modal - بدون استخدام confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-botanical-dark/70 backdrop-blur-sm"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-botanical-sand text-center">
+                <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+                <h4 id="confirm-title" class="text-lg font-extrabold text-botanical-dark mb-2">تأكيد الإجراء</h4>
+                <p id="confirm-message" class="text-sm text-botanical-earth mb-6">هل أنت متأكد من المتابعة؟</p>
+                <div class="flex items-center justify-center gap-3">
+                    <button id="confirm-cancel-btn" class="flex-1 py-2.5 rounded-xl bg-botanical-sand/60 text-botanical-dark font-bold text-sm hover:bg-botanical-sand">
+                        تراجع
+                    </button>
+                    <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700">
+                        نعم، متأكد
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعارات منبثقة (Toast Notification Container) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-botanical-dark text-botanical-cream/80 py-8 px-4 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-base">نباتات مصر</span>
+                <span>•</span>
+                <span>منصة تعليمية لنشر ثقافة الزراعة المنزلية</span>
+            </div>
+            <p class="text-botanical-cream/60 text-xs">
+                مصمم خصيصاً ليتناسب مع البيئة والمناخ المصري
+            </p>
+        </div>
+    </footer>
+
+    <!-- البيانات والمنطق البرمجي (JavaScript) -->
+    <script>
+        /**
+         * قاعدة البيانات الافتراضية بصيغة JSON القياسية (defaultPlantsJSON)
+         * تمثل هيكل ملف plants.json المتكامل للنباتات المناسبة للزراعة في مصر
+         */
+        const defaultPlantsJSON = {
+            "meta": {
+                "title": "نباتات مصر - قاعدة البيانات الزراعية",
+                "version": "2.0",
+                "country": "مصر",
+                "language": "ar"
+            },
+            "plants": [
+                {
+                    "id": 1,
+                    "name": "طماطم",
+                    "scientificName": "Solanum lycopersicum",
+                    "category": "خضروات",
+                    "season": "طوال العام (أفضلها الخريف والربيع)",
+                    "sun": "شمس كاملة (6-8 ساعات يومياً)",
+                    "water": "منتظم (كل يومين في الصيف، و3 أيام في الشتاء)",
+                    "soil": "تربة طينية خفيفة أو خليط بيتموس وبرليت جيد الصرف",
+                    "harvestTime": "60 إلى 80 يوماً من نقل الشتلة",
+                    "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+                    "description": "تعد الطماطم من أسهل وأشهر الخضروات التي يمكن زراعتها في البلكونة أو الحديقة في مصر، وتعطي إنتاجاً وفيراً إذا توفرت لها الشمس والتهوية الجيدة.",
+                    "howToPlant": [
+                        "احضر بذور طماطم أو شتلات جاهزة من المشتل.",
+                        "إذا بدأت بالبذور، ازرعها على عمق 0.5 سم في أصيص صغير ورطب التربة.",
+                        "بعد ظهور 4 أوراق حقيقية، انقل الشتلة إلى أصيص كبير (عمق 30 سم على الأقل).",
+                        "ثبت دعامة خشبية بجانب الساق لدعم النبات عند الإثمار، وابدأ التسميد العضوي بعد 3 أسابيع."
+                    ],
+                    "tip": "هز أزهار الطماطم برفق في الصباح الباكر للمساعدة في التلقيح الذاتي وزيادة عقد الثمار داخل البلكونة."
+                },
+                {
+                    "id": 2,
+                    "name": "نعناع بلدي",
+                    "scientificName": "Mentha spicata",
+                    "category": "أعشاب عطرية",
+                    "season": "الربيع والصيف (ينمو طوال العام)",
+                    "sun": "شمس جزئية إلى شمس كاملة",
+                    "water": "غزير (يحب التربة الرطبة باستمرار دون غرق)",
+                    "soil": "تربة خصبة غنية بالمواد العضوية وجيدة الصرف",
+                    "harvestTime": "30 إلى 40 يوماً (حصاد مستمر)",
+                    "image": "https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=800&q=80",
+                    "description": "النعناع المصري يتميز برائحته النفاذة، وهو نبات معمر وسريع الانتشار، مثالي للزراعة في الأصص على حافة النافذة أو الشرفة.",
+                    "howToPlant": [
+                        "أفضل وأسرع طريقة هي التعقيل: احضر حزمة نعناع طازجة واختر أعواداً سميكة.",
+                        "أزل الأوراق السفلية وضع الأعواد في كوب ماء لعدة أيام حتى تظهر الجذور البيضاء.",
+                        "انقل الأعواد المجذرة إلى أصيص به تربة رطبة.",
+                        "قم بقص القمم النامية باستمرار لتشجيع النبات على التفريع وزيادة كثافة الأوراق."
+                    ],
+                    "tip": "ازرع النعناع في أصيص مستقل دائماً لأن جذوره تمتد بسرعة وتنافس أي نباتات أخرى مزروعة معه."
+                },
+                {
+                    "id": 3,
+                    "name": "ريحان",
+                    "scientificName": "Ocimum basilicum",
+                    "category": "أعشاب عطرية",
+                    "season": "الربيع والصيف",
+                    "sun": "شمس مباشرة (4-6 ساعات يومياً)",
+                    "water": "متوسط إلى منتظم (عند جفاف سطح التربة)",
+                    "soil": "تربة خفيفة جيدة الصرف (بيتموس ورمل)",
+                    "harvestTime": "45 يوماً من البذور",
+                    "image": "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&w=800&q=80",
+                    "description": "نبات عطري محبوب في البيوت المصرية، يطرد الحشرات ويضفي رائحة زكية، كما يستخدم في الطهي وتزيين الأطباق.",
+                    "howToPlant": [
+                        "انثر بذور الريحان على سطح تربة رطبة وغطها بطبقة رقيقة جداً من التربة.",
+                        "رشها بالماء برفق باستخدام بخاخ للحفاظ على الرطوبة حتى الإنبات (خلال 7-10 أيام).",
+                        "عند نمو النبات لطول 15 سم، ابدأ بقطف الأزهار فور ظهورها للحفاظ على نكهة الأوراق ونمو النبات لفترة أطول."
+                    ],
+                    "tip": "اقطف العناقيد الزهرية فور ظهورها؛ لأن تركها يستهلك طاقة النبات ويجعل طعم الأوراق مائلاً للمرارة."
+                },
+                {
+                    "id": 4,
+                    "name": "مانجو",
+                    "scientificName": "Mangifera indica",
+                    "category": "فواكه",
+                    "season": "الربيع (مارس - أبريل) والخريف",
+                    "sun": "شمس كاملة ومباشرة",
+                    "water": "منتظم في السنوات الأولى، ويقلل عند الإثمار",
+                    "soil": "تربة صفراء عميقة جيدة الصرف (تتحمل الملوحة الخفيفة)",
+                    "harvestTime": "3 إلى 4 سنوات للشتلات المطعومة",
+                    "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80",
+                    "description": "تشتهر مصر بأجود أنواع المانجو (مثل العويس والسكري والزبدية). تناسب الحدائق المفتوحة والأراضي المستصلحة.",
+                    "howToPlant": [
+                        "يُفضل شراء شتلة مطعومة من مشتل موثوق لضمان جودة الثمار وسرعة الإثمار.",
+                        "احفر حفرة بعمق وعرض 60 سم، واخلط التربة بالسماد العضوي المتحلل.",
+                        "ضع الشتلة بحيث يكون مكان التطعيم فوق سطح التربة بـ 10 سم.",
+                        "اروِ الشتلة مباشرة بعد الزراعة وثبتها بدعامة لحمايتها من الرياح."
+                    ],
+                    "tip": "قلل الري تدريجياً في شهر ديسمبر ويناير لمساعدة شجرة المانجو على تكوين براعم زهرية قوية في الربيع."
+                },
+                {
+                    "id": 5,
+                    "name": "صبار الألوفيرا",
+                    "scientificName": "Aloe barbadensis miller",
+                    "category": "صباريات",
+                    "season": "طوال العام (عدا البرد القارس)",
+                    "sun": "إضاءة ساطعة أو شمس غير مباشرة",
+                    "water": "قليل جداً (كل 10-14 يوماً في الصيف، ومرة شهرياً في الشتاء)",
+                    "soil": "تربة رملية مسامية سريعة التصريف",
+                    "harvestTime": "8 إلى 12 شهراً لنضج الأوراق الغنية بالجل",
+                    "image": "https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=800&q=80",
+                    "description": "نبات عصاري شديد التحمل لحرارة الصيف في مصر، ويُعرف بفوائده الطبية والتجميلية المذهلة للجلد والشعر.",
+                    "howToPlant": [
+                        "يتكاثر الألوفيرا بسهولة عن طريق 'الخلفات' (النباتات الصغيرة التي تنمو بجانب النبات الأم).",
+                        "افصل الخلفة برفق مع جذورها واتركها تجف في الظل ليومين قبل الزراعة لمنع التعفن.",
+                        "ازرعها في أصيص به فتحات تصريف ممتازة وتربة رملية، ولا تروِها إلا بعد مرور 3 أيام من الزراعة."
+                    ],
+                    "tip": "إذا تحول لون أوراق الألوفيرا إلى البني المحمر، فهذا يعني تعرضها لشمس صيف حارقة جداً؛ انقلها لمكان نصف ظليل."
+                },
+                {
+                    "id": 6,
+                    "name": "جوافة",
+                    "scientificName": "Psidium guajava",
+                    "category": "فواكه",
+                    "season": "الربيع (فبراير - أبريل)",
+                    "sun": "شمس كاملة",
+                    "water": "منتظم (تتحمل العطش النسبي بعد الكبر)",
+                    "soil": "تنجح في معظم أنواع التربة المصرية (الطينية والرملية)",
+                    "harvestTime": "2 إلى 3 سنوات من زراعة الشتلة",
+                    "image": "https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?auto=format&fit=crop&w=800&q=80",
+                    "description": "شجرة فاكهة مثالية للمناخ المصري، غنية بفيتامين C، وتتميز بقدرتها العالية على التأقلم مع مختلف الظروف المناخية.",
+                    "howToPlant": [
+                        "تُزرع كشتلات في الأرض المستديمة أو في براميل كبيرة على الأسطح.",
+                        "تُجهز الحفرة وتُخلط التربة بالكمبوست.",
+                        "تُزرع الشتلة وتُروى بانتظام خلال الصيف الأول.",
+                        "تحتاج إلى تقليم خفيف في أواخر الشتاء لإزالة الأفرع الجافة وتشجيع الإثمار."
+                    ],
+                    "tip": "تُثمر الجوافة على النموات الحديثة، لذا فإن تقليم أطراف الأفرع في نهاية الشتاء يضاعف محصول الصيف."
+                },
+                {
+                    "id": 7,
+                    "name": "بقدونس",
+                    "scientificName": "Petroselinum crispum",
+                    "category": "أعشاب عطرية",
+                    "season": "الخريف والشتاء والربيع",
+                    "sun": "شمس كاملة إلى ظل جزئي",
+                    "water": "منتظم للحفاظ على رطوبة التربة",
+                    "soil": "تربة طينية خفيفة أو خليط زراعي غني",
+                    "harvestTime": "50 إلى 70 يوماً",
+                    "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80",
+                    "description": "عنصر أساسي على المائدة المصرية، يسهل زراعته في أحواض مستطيلة في البلكونة ويعطي حصاداً متكرراً لعدة أشهر.",
+                    "howToPlant": [
+                        "انقع بذور البقدونس في ماء دافئ لمدة 24 ساعة لتسريع الإنبات (لأن بذوره بطيئة النمو).",
+                        "انثر البذور في خطوط داخل حوض الزراعة وغطها بطبقة رقيقة من التربة.",
+                        "حافظ على رطوبة التربة برشها يومياً حتى تظهر البادرات (خلال أسبوعين).",
+                        "عند الحصاد، قص الأوراق الخارجية واترك القلب لينمو مجدداً."
+                    ],
+                    "tip": "نقع البذور في ماء فاتر لمدة ليلة كاملة يكسر طور السكون ويختصر وقت الإنبات إلى النصف."
+                },
+                {
+                    "id": 8,
+                    "name": "جهنمية (بوجنفيليا)",
+                    "scientificName": "Bougainvillea glabra",
+                    "category": "نباتات زينة",
+                    "season": "الربيع والصيف",
+                    "sun": "شمس مباشرة وقوية (كلما زادت الشمس زاد التزهير)",
+                    "water": "معتدل (التعطيش الخفيف يحفزها على إنتاج الأزهار)",
+                    "soil": "تربة خفيفة جيدة الصرف",
+                    "harvestTime": "تزهر بغزارة من الربيع حتى الخريف",
+                    "image": "https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?auto=format&fit=crop&w=800&q=80",
+                    "description": "شجيرة متسلقة تزين شوارع وحدائق وأسوار المنازل في مصر بألوانها الزاهية (الفوشيا، البرتقالي، الأبيض) وتتحمل أقصى درجات الحرارة.",
+                    "howToPlant": [
+                        "تُزرع عبر شتلات جاهزة أو عقل خشبية بطول 20 سم في بداية الربيع.",
+                        "اختر مكاناً مشمساً جداً بجانب سور أو تعريشة لتتسلق عليها.",
+                        "لا تبالغ في التسميد النيتروجيني أو الري، لأن ذلك يجعلها تنتج أوراقاً خضراء فقط على حساب الأزهار."
+                    ],
+                    "tip": "الجهنمية تعشق الشمس المباشرة؛ إذا لاحظت كثرة الأوراق الخضراء وقلة الزهور، قلل الري تدريجياً."
+                },
+                {
+                    "id": 9,
+                    "name": "فول بلدي",
+                    "scientificName": "Vicia faba",
+                    "category": "محاصيل",
+                    "season": "الخريف (أكتوبر - نوفمبر)",
+                    "sun": "شمس كاملة",
+                    "water": "معتدل (يُروى عند جفاف التربة دون إغراق)",
+                    "soil": "تربة طينية أو صفراء ثقيلة متماسكة",
+                    "harvestTime": "90 إلى 120 يوماً",
+                    "image": "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=800&q=80",
+                    "description": "محصول شتوي مصري أصيل، سهل الزراعة جداً ومفيد للتربة لأنه يثبت النيتروجين فيها، ويمكن زراعته في أحواض عميقة.",
+                    "howToPlant": [
+                        "انقع حبوب الفول الجافة في الماء لمدة 12 ساعة قبل الزراعة.",
+                        "اغرس البذور في التربة على عمق 4-5 سم مع ترك مسافة 20 سم بين كل بذرة وأخرى.",
+                        "اروِ التربة رية غزيرة عند الزراعة، ثم انتظم في الري المعتدل.",
+                        "تبدأ القرون في النضج بعد حوالي 3 إلى 4 أشهر من الزراعة."
+                    ],
+                    "tip": "بعد حصاد الفول، اترك جذوره في التربة لأنها تحتوي على عقد بكتيرية تغذي التربة بالنيتروجين الطبيعي."
+                },
+                {
+                    "id": 10,
+                    "name": "فلفل رومي وحار",
+                    "scientificName": "Capsicum annuum",
+                    "category": "خضروات",
+                    "season": "الربيع والصيف",
+                    "sun": "شمس كاملة (6 ساعات يومياً)",
+                    "water": "منتظم ومعتدل",
+                    "soil": "تربة خصبة خفيفة جيدة الصرف",
+                    "harvestTime": "65 إلى 85 يوماً",
+                    "image": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80",
+                    "description": "نبات مثمر رائع للزراعة المنزلية في مصر، يعيش لفترة طويلة إذا تمت حمايته من صقيع الشتاء، وينتج ثماراً طازجة باستمرار.",
+                    "howToPlant": [
+                        "استخرج البذور من ثمرة فلفل ناضجة أو اشترِ شتلات صغيرة.",
+                        "ازرع الشتلة في أصيص بقطر 25-30 سم في مكان مشمس ودافئ.",
+                        "تجنب رش الأوراق بالماء أثناء اشتداد الشمس، وركز الري على التربة حول الجذور.",
+                        "اقطف الثمار بمجرد وصولها للحجم المناسب لتحفيز النبات على إنتاج أزهار جديدة."
+                    ],
+                    "tip": "الفلفل نبات معمر في المناطق الدافئة بمصر؛ يمكنك تقليمه في الشتاء وحمايته من البرد ليعود للإثمار بقوة في الربيع."
+                }
+            ]
+        };
+
+        // مفاتيح التخزين المحلي (LocalStorage Keys)
+        const STORAGE_KEYS = {
+            PLANTS: "egypt_plants_json_db_v1",
+            TOKENS: "egypt_plants_classic_tokens_v1",
+            ACTIVE_SESSION: "egypt_plants_manager_session_v1",
+            CUSTOM_PASSWORD: "egypt_plants_custom_manager_pwd_v1",
+            LANGUAGE: "egypt_plants_ui_language_v1"
+        };
+
+        // قاموس الترجمة الإنجليزية للنباتات والواجهة
+        const PLANT_EN_MAP = {
+            1: {
+                name: "Tomato",
+                category: "Vegetables",
+                season: "Year-round (Best in Autumn & Spring)",
+                sun: "Full sun (6-8 hours daily)",
+                water: "Regular (Every 2 days in summer, every 3 days in winter)",
+                soil: "Light loamy soil or well-draining peat & perlite mix",
+                harvestTime: "60 to 80 days after transplanting",
+                description: "Tomatoes are among the easiest and most popular vegetables to grow on a balcony or garden in Egypt, yielding abundantly with good sun and airflow.",
+                howToPlant: [
+                    "Get tomato seeds or ready-made seedlings from a nursery.",
+                    "If starting from seeds, plant 0.5 cm deep in a small pot and keep soil moist.",
+                    "After 4 true leaves appear, transplant into a large pot (at least 30 cm deep).",
+                    "Place a stake next to the stem for support when fruiting, and start organic fertilizing after 3 weeks."
+                ],
+                tip: "Gently shake tomato blossoms in the early morning to help self-pollination and boost fruit set on balconies."
+            },
+            2: {
+                name: "Baladi Mint",
+                category: "Herbs",
+                season: "Spring & Summer (Grows year-round)",
+                sun: "Partial to full sun",
+                water: "Frequent (Likes consistently moist soil without waterlogging)",
+                soil: "Fertile, organic-rich, well-draining soil",
+                harvestTime: "30 to 40 days (Continuous harvest)",
+                description: "Egyptian mint is prized for its strong aroma. It is perennial, fast-spreading, and ideal for pots on a windowsill or balcony.",
+                howToPlant: [
+                    "Cuttings are fastest: take a fresh bunch of mint and pick sturdy stems.",
+                    "Remove lower leaves and place stems in a glass of water for several days until white roots appear.",
+                    "Transplant rooted stems into a pot with moist soil.",
+                    "Pinch growing tips regularly to encourage branching and denser leaves."
+                ],
+                tip: "Always plant mint in its own separate pot because its roots spread quickly and compete with nearby plants."
+            },
+            3: {
+                name: "Basil",
+                category: "Herbs",
+                season: "Spring & Summer",
+                sun: "Direct sun (4-6 hours daily)",
+                water: "Moderate to regular (When top soil feels dry)",
+                soil: "Light, well-draining soil (peat and sand)",
+                harvestTime: "45 days from seeds",
+                description: "A favorite aromatic herb in Egyptian homes that repels pests, adds fresh fragrance, and shines in cooking and garnishing.",
+                howToPlant: [
+                    "Scatter basil seeds over moist soil and cover with a very thin layer of soil.",
+                    "Mist gently with a spray bottle to keep moisture steady until germination (7-10 days).",
+                    "Once plants reach 15 cm, pinch off flower buds as soon as they appear to keep leaves flavorful and extend growth."
+                ],
+                tip: "Pinch off flower clusters right away; letting them bloom drains plant energy and makes leaves taste slightly bitter."
+            },
+            4: {
+                name: "Mango",
+                category: "Fruits",
+                season: "Spring (Mar - Apr) & Autumn",
+                sun: "Full, direct sun",
+                water: "Regular in early years, reduced during fruiting",
+                soil: "Deep yellow well-draining soil (Tolerates mild salinity)",
+                harvestTime: "3 to 4 years for grafted seedlings",
+                description: "Egypt is famous for top-quality mangoes (like Eweis, Sukkari, and Zebdeya). Best suited for open gardens and reclaimed lands.",
+                howToPlant: [
+                    "Buy a grafted seedling from a trusted nursery for fruit quality and earlier fruiting.",
+                    "Dig a hole 60 cm deep and wide, mixing soil with well-rotted organic compost.",
+                    "Set the seedling so the graft union sits 10 cm above soil level.",
+                    "Water right after planting and stake the tree to protect against wind."
+                ],
+                tip: "Gradually reduce watering in December and January to help the mango tree form strong flower buds in spring."
+            },
+            5: {
+                name: "Aloe Vera",
+                category: "Succulents",
+                season: "Year-round (Except harsh frost)",
+                sun: "Bright light or indirect sun",
+                water: "Very low (Every 10-14 days in summer, monthly in winter)",
+                soil: "Sandy, porous, fast-draining soil",
+                harvestTime: "8 to 12 months for mature gel-rich leaves",
+                description: "A hardy succulent well-suited to Egypt's summer heat, known for its soothing skin and hair benefits.",
+                howToPlant: [
+                    "Aloe propagates easily from 'pups' (small offsets growing beside the mother plant).",
+                    "Gently separate a pup with roots and let it dry in the shade for two days to prevent rot.",
+                    "Plant in a pot with good drainage holes and sandy soil, waiting 3 days before watering."
+                ],
+                tip: "If Aloe leaves turn reddish-brown, summer sun is too intense—move it to a semi-shaded spot."
+            },
+            6: {
+                name: "Guava",
+                category: "Fruits",
+                season: "Spring (Feb - Apr)",
+                sun: "Full sun",
+                water: "Regular (Tolerates some drought once established)",
+                soil: "Thrives in most Egyptian soils (Clay and sandy)",
+                harvestTime: "2 to 3 years from planting seedling",
+                description: "A fruit tree well-suited to Egypt's climate, rich in vitamin C and adaptable to varying conditions.",
+                howToPlant: [
+                    "Plant seedlings in permanent ground or large barrels on rooftops.",
+                    "Prepare the hole and mix soil with compost.",
+                    "Plant and water regularly through the first summer.",
+                    "Lightly prune in late winter to remove dead branches and encourage fruiting."
+                ],
+                tip: "Guava fruits on new shoots, so tipping branches in late winter doubles the summer crop."
+            },
+            7: {
+                name: "Parsley",
+                category: "Herbs",
+                season: "Autumn, Winter & Spring",
+                sun: "Full sun to partial shade",
+                water: "Regular to keep soil evenly moist",
+                soil: "Light loamy soil or rich potting mix",
+                harvestTime: "50 to 70 days",
+                description: "A staple on Egyptian tables, easy to grow in rectangular balcony planters with repeated harvests over months.",
+                howToPlant: [
+                    "Soak parsley seeds in warm water for 24 hours to speed germination.",
+                    "Sow seeds in rows in a planter and cover lightly with soil.",
+                    "Keep soil moist with daily misting until seedlings emerge (about two weeks).",
+                    "When harvesting, cut outer stems and leave the center to regrow."
+                ],
+                tip: "Soaking seeds in lukewarm water overnight breaks dormancy and cuts germination time nearly in half."
+            },
+            8: {
+                name: "Bougainvillea",
+                category: "Ornamentals",
+                season: "Spring & Summer",
+                sun: "Direct, strong sun (More sun means more blooms)",
+                water: "Moderate (Light underwatering encourages flowering)",
+                soil: "Light, well-draining soil",
+                harvestTime: "Blooms heavily from spring through autumn",
+                description: "A climbing shrub adorning streets, gardens, and walls in Egypt with vibrant colors while handling high heat.",
+                howToPlant: [
+                    "Plant from nursery seedlings or 20 cm hardwood cuttings in early spring.",
+                    "Choose a very sunny spot near a wall or trellis to climb.",
+                    "Avoid heavy nitrogen fertilizer or overwatering, which produces green leaves instead of flowers."
+                ],
+                tip: "Bougainvillea loves direct sun; if you see lots of green leaves and few blooms, reduce watering gradually."
+            },
+            9: {
+                name: "Fava Bean (Foul)",
+                category: "Crops",
+                season: "Autumn (Oct - Nov)",
+                sun: "Full sun",
+                water: "Moderate (Water when soil dries without flooding)",
+                soil: "Heavy clay or firm yellow soil",
+                harvestTime: "90 to 120 days",
+                description: "A classic Egyptian winter crop that is easy to grow, enriches soil by fixing nitrogen, and fits deep planters.",
+                howToPlant: [
+                    "Soak dried fava beans in water for 12 hours before planting.",
+                    "Plant seeds 4-5 cm deep, spacing them 20 cm apart.",
+                    "Water deeply at planting, then keep moderate regular watering.",
+                    "Pods mature in about 3 to 4 months from planting."
+                ],
+                tip: "After harvesting fava beans, leave the roots in the soil since their nodules naturally enrich it with nitrogen."
+            },
+            10: {
+                name: "Bell & Chili Pepper",
+                category: "Vegetables",
+                season: "Spring & Summer",
+                sun: "Full sun (6 hours daily)",
+                water: "Regular and moderate",
+                soil: "Fertile, light, well-draining soil",
+                harvestTime: "65 to 85 days",
+                description: "A rewarding home crop in Egypt that lasts long when protected from winter frost and produces fresh peppers continuously.",
+                howToPlant: [
+                    "Save seeds from a ripe pepper or buy young seedlings.",
+                    "Plant in a 25-30 cm pot in a sunny, warm spot.",
+                    "Avoid wetting foliage in strong sun; water the soil around the roots.",
+                    "Pick pods at full size to stimulate new blossoms."
+                ],
+                tip: "Peppers act as perennials in warm parts of Egypt; prune in winter and shelter from cold to fruit again in spring."
+            }
+        };
+
+        const CATEGORY_TRANSLATIONS = {
+            "الكل": { ar: "الكل", en: "All" },
+            "خضروات": { ar: "خضروات", en: "Vegetables" },
+            "فواكه": { ar: "فواكه", en: "Fruits" },
+            "أعشاب عطرية": { ar: "أعشاب عطرية", en: "Herbs" },
+            "نباتات زينة": { ar: "نباتات زينة", en: "Ornamentals" },
+            "صباريات": { ar: "صباريات", en: "Succulents" },
+            "محاصيل": { ar: "محاصيل", en: "Crops" }
+        };
+
+        const UI_TEXT = {
+            ar: {
+                pageTitle: "نباتات مصر | دليلك الشامل للزراعة والعناية بالنباتات",
+                brandName: "نباتات مصر",
+                brandSubtitle: "دليلك المبسط للزراعة في المناخ المصري",
+                langBtnText: "EN",
+                managerBtn: "وضع المدير",
+                managerActiveBtn: "المدير مفعل",
+                managerBarTitle: "لوحة تحكم المدير مفعلة",
+                addPlantBtn: "إضافة نبات جديد",
+                tokensBtn: "التوكنات الكلاسيكية",
+                searchPwdBtn: "كلمة مرور البحث",
+                exportJsonBtn: "تصدير JSON",
+                importJsonBtn: "استيراد JSON",
+                resetDbBtn: "الافتراضي",
+                logoutBtn: "خروج",
+                heroBadge: "ازرع بيدك • جنة خضراء في منزلك",
+                heroTitlePrefix: "اكتشف أفضل النباتات للزراعة في ",
+                heroTitleHighlight: "مصر",
+                heroSubtitle: "تعرف على مواسم الزراعة، نوع التربة، وطرق الري والعناية لأشهر الخضروات، الفواكه، الأعشاب العطرية، ونباتات الزينة التي تزدهر في أرض مصر.",
+                searchPlaceholder: "ابحث عن نبات (مثال: طماطم، نعناع، مانجو، صبار)...",
+                noResultsTitle: "لم نجد نباتاً بهذا الاسم",
+                noResultsDesc: "جرب البحث بكلمة أخرى أو اختر \"الكل\" لعرض جميع النباتات المتاحة.",
+                resetFiltersBtn: "عرض جميع النباتات",
+                plantSingular: "نبات متاح",
+                plantPlural: "نباتات متاحة",
+                cardHowToPlant: "طريقة الزراعة",
+                modalSeasonLabel: "موسم الزراعة في مصر",
+                modalSunLabel: "الإضاءة والحرارة",
+                modalWaterLabel: "احتياجات الري",
+                modalSoilLabel: "نوع التربة",
+                modalHarvestLabel: "مدة النمو / الحصاد المتوقعة",
+                modalHarvestFallback: "يختلف حسب الصنف والرعاية",
+                modalStepsTitle: "خطوات الزراعة بالتفصيل",
+                modalTipTitle: "نصيحة ذهبية للمزارع المصري",
+                modalEditBtn: "تعديل هذا النبات",
+                modalDoneBtn: "حسناً، فهمت",
+                footerBrand: "نباتات مصر",
+                footerDesc: "منصة تعليمية لنشر ثقافة الزراعة المنزلية",
+                footerNote: "مصمم خصيصاً ليتناسب مع البيئة والمناخ المصري",
+                toastLangSwitched: "تم التبديل إلى اللغة العربية",
+                toastManagerUnlockedFromSearch: "تم التعرف على كلمة المرور السرية وتفعيل وضع المدير!",
+                toastManagerAlreadyActive: "وضع المدير مفعل بالفعل",
+                toastManagerActivated: "تم تفعيل وضع المدير بنجاح!",
+                toastManagerExited: "تم الخروج من وضع المدير"
+            },
+            en: {
+                pageTitle: "Plants of Egypt | Simple Guide to Growing & Plant Care",
+                brandName: "Plants of Egypt",
+                brandSubtitle: "Your simple guide to growing in Egypt's climate",
+                langBtnText: "عربي",
+                managerBtn: "Manager Mode",
+                managerActiveBtn: "Manager Active",
+                managerBarTitle: "Manager Control Bar Active",
+                addPlantBtn: "Add Plant",
+                tokensBtn: "Classic Tokens",
+                searchPwdBtn: "Search Password",
+                exportJsonBtn: "Export JSON",
+                importJsonBtn: "Import JSON",
+                resetDbBtn: "Default",
+                logoutBtn: "Exit",
+                heroBadge: "Grow With Your Hands • A Green Haven at Home",
+                heroTitlePrefix: "Discover the Best Plants to Grow in ",
+                heroTitleHighlight: "Egypt",
+                heroSubtitle: "Explore planting seasons, soil types, watering, and care tips for popular vegetables, fruits, herbs, and ornamentals that thrive in Egypt.",
+                searchPlaceholder: "Search plants (e.g., tomato, mint, mango, aloe)...",
+                noResultsTitle: "No Matching Plants Found",
+                noResultsDesc: "Try another search term or select \"All\" to view all available plants.",
+                resetFiltersBtn: "Show All Plants",
+                plantSingular: "plant available",
+                plantPlural: "plants available",
+                cardHowToPlant: "How to Plant",
+                modalSeasonLabel: "Planting Season in Egypt",
+                modalSunLabel: "Sunlight & Heat",
+                modalWaterLabel: "Watering Needs",
+                modalSoilLabel: "Preferred Soil",
+                modalHarvestLabel: "Estimated Growth / Harvest Time",
+                modalHarvestFallback: "Varies by cultivar and care",
+                modalStepsTitle: "Step-by-Step Planting Guide",
+                modalTipTitle: "Golden Tip for Egyptian Growers",
+                modalEditBtn: "Edit This Plant",
+                modalDoneBtn: "Got It",
+                footerBrand: "Plants of Egypt",
+                footerDesc: "Educational guide for home gardening",
+                footerNote: "Tailored for Egypt's environment and climate",
+                toastLangSwitched: "Switched to English",
+                toastManagerUnlockedFromSearch: "Secret password recognized — Manager Mode activated!",
+                toastManagerAlreadyActive: "Manager Mode is already active",
+                toastManagerActivated: "Manager Mode activated successfully!",
+                toastManagerExited: "Exited Manager Mode"
+            }
+        };
+
+        // كلمات المرور السرية الافتراضية لشريط البحث
+        const DEFAULT_SECRET_PASSWORDS = ["admin2026", "مصر2026"];
+
+        // التوكنات الكلاسيكية الافتراضية
+        const DEFAULT_TOKENS = [
+            {
+                id: "tok-default-1",
+                label: "المشرف الرئيسي (افتراضي)",
+                token: "EGYPT-PLANT-2026",
+                createdAt: new Date().toISOString().split("T")[0]
+            }
+        ];
+
+        // متغيرات الحالة (Application State)
+        let plantsDatabase = [];
+        let classicTokens = [];
+        let customManagerPassword = "admin2026";
+        let isManagerMode = false;
+        let activeTokenValue = null;
+        let currentCategory = "الكل";
+        let searchQuery = "";
+        let currentModalPlantId = null;
+        let currentLang = "ar";
+        // مراجع عناصر DOM الأساسية
+        const plantsGrid = document.getElementById("plants-grid");
+        const searchInput = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const noResultsDiv = document.getElementById("no-results");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+        const plantsCountSpan = document.getElementById("plants-count");
+        const langToggleBtn = document.getElementById("lang-toggle-btn");
+        const langBtnText = document.getElementById("lang-btn-text");
+
+        // مراجع عناصر المدير واللوحة والنماذج
+        const managerToggleBtn = document.getElementById("manager-toggle-btn");
+        const managerBtnText = document.getElementById("manager-btn-text");
+        const managerLockIcon = document.getElementById("manager-lock-icon");
+        const managerToolbar = document.getElementById("manager-toolbar");
+        const activeTokenBadge = document.getElementById("active-token-badge");
+        const logoutManagerBtn = document.getElementById("logout-manager-btn");
+
+        // نافذة تفاصيل النبات
+        const modal = document.getElementById("plant-modal");
+        const modalBackdrop = document.getElementById("modal-backdrop");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const modalDoneBtn = document.getElementById("modal-done-btn");
+        const modalEditShortcutBtn = document.getElementById("modal-edit-shortcut-btn");
+
+        // نافذة تسجيل الدخول بالتوكن
+        const tokenAuthModal = document.getElementById("token-auth-modal");
+        const tokenAuthForm = document.getElementById("token-auth-form");
+        const tokenInput = document.getElementById("token-input");
+        const tokenErrorMsg = document.getElementById("token-error-msg");
+
+        // نافذة إدارة التوكنات
+        const tokensManageModal = document.getElementById("tokens-manage-modal");
+        const createTokenForm = document.getElementById("create-token-form");
+        const newTokenLabelInput = document.getElementById("new-token-label");
+        const tokensListContainer = document.getElementById("tokens-list-container");
+
+        // نافذة إضافة / تعديل نبات
+        const plantFormModal = document.getElementById("plant-form-modal");
+        const plantCrudForm = document.getElementById("plant-crud-form");
+        const formImageInput = document.getElementById("form-image");
+        const formImagePreview = document.getElementById("form-image-preview");
+
+        // نافذة التأكيد والإشعارات
+        const confirmModal = document.getElementById("confirm-modal");
+        const confirmTitleEl = document.getElementById("confirm-title");
+        const confirmMessageEl = document.getElementById("confirm-message");
+        const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
+        const confirmOkBtn = document.getElementById("confirm-ok-btn");
+        const toastContainer = document.getElementById("toast-container");
+
+        let pendingConfirmCallback = null;
+
+        function showToast(message, type = "info") {
+            if (!toastContainer) return;
+            const colorMap = {
+                success: "bg-emerald-700 text-white border-emerald-500",
+                error: "bg-rose-700 text-white border-rose-500",
+                info: "bg-botanical-dark text-white border-botanical-primary"
+            };
+            const toast = document.createElement("div");
+            toast.className = `px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+            toast.textContent = message;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openConfirmDialog(title, message, onConfirm) {
+            pendingConfirmCallback = onConfirm;
+            confirmTitleEl.textContent = title;
+            confirmMessageEl.textContent = message;
+            confirmModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeConfirmDialog() {
+            confirmModal.classList.add("hidden");
+            document.body.style.overflow = "";
+            pendingConfirmCallback = null;
+        }
+
+        confirmCancelBtn.addEventListener("click", closeConfirmDialog);
+        confirmOkBtn.addEventListener("click", () => {
+            const cb = pendingConfirmCallback;
+            closeConfirmDialog();
+            if (typeof cb === "function") cb();
+        });
+
+        function getLocalizedPlant(plant) {
+            if (currentLang !== "en") return plant;
+            const enData = PLANT_EN_MAP[plant.id];
+            if (!enData) return plant;
+            return {
+                ...plant,
+                name: enData.name || plant.name,
+                category: enData.category || plant.category,
+                season: enData.season || plant.season,
+                sun: enData.sun || plant.sun,
+                water: enData.water || plant.water,
+                soil: enData.soil || plant.soil,
+                harvestTime: enData.harvestTime || plant.harvestTime,
+                description: enData.description || plant.description,
+                howToPlant: enData.howToPlant || plant.howToPlant,
+                tip: enData.tip || plant.tip
+            };
+        }
+
+        function applyLanguageUI() {
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+            document.title = t.pageTitle;
+            langBtnText.textContent = t.langBtnText;
+
+            const h1 = document.querySelector("header h1");
+            const headerSub = document.querySelector("header p");
+            if (h1) h1.textContent = t.brandName;
+            if (headerSub) headerSub.textContent = t.brandSubtitle;
+
+            if (!isManagerMode) {
+                managerBtnText.textContent = t.managerBtn;
+            } else {
+                managerBtnText.textContent = t.managerActiveBtn;
+            }
+
+            const toolbarTitle = managerToolbar.querySelector("span.font-extrabold");
+            if (toolbarTitle) toolbarTitle.textContent = t.managerBarTitle;
+
+            const addSpan = document.querySelector("#open-add-plant-btn span");
+            const tokSpan = document.querySelector("#open-tokens-modal-btn span");
+            const pwdSpan = document.querySelector("#open-password-modal-btn span");
+            const expSpan = document.querySelector("#export-json-btn span");
+            const impSpan = document.querySelector("label[for='import-json-input'] span");
+            const rstSpan = document.querySelector("#reset-db-btn span");
+            if (addSpan) addSpan.textContent = t.addPlantBtn;
+            if (tokSpan) tokSpan.textContent = t.tokensBtn;
+            if (pwdSpan) pwdSpan.textContent = t.searchPwdBtn;
+            if (expSpan) expSpan.textContent = t.exportJsonBtn;
+            if (impSpan) impSpan.textContent = t.importJsonBtn;
+            if (rstSpan) rstSpan.textContent = t.resetDbBtn;
+            logoutManagerBtn.textContent = t.logoutBtn;
+
+            const heroSection = document.querySelector("section");
+            if (heroSection) {
+                const badge = heroSection.querySelector("span.inline-block");
+                const h2 = heroSection.querySelector("h2");
+                const heroP = heroSection.querySelector("p");
+                if (badge) badge.textContent = t.heroBadge;
+                if (h2) h2.innerHTML = `${t.heroTitlePrefix}<span class="text-botanical-primary">${t.heroTitleHighlight}</span>`;
+                if (heroP) heroP.textContent = t.heroSubtitle;
+            }
+
+            searchInput.placeholder = t.searchPlaceholder;
+
+            filterBtns.forEach(btn => {
+                const catKey = btn.getAttribute("data-category");
+                const catMap = CATEGORY_TRANSLATIONS[catKey];
+                if (catMap) {
+                    btn.textContent = currentLang === "en" ? catMap.en : catMap.ar;
+                }
+            });
+
+            const noResTitle = noResultsDiv.querySelector("h3");
+            const noResDesc = noResultsDiv.querySelector("p");
+            if (noResTitle) noResTitle.textContent = t.noResultsTitle;
+            if (noResDesc) noResDesc.textContent = t.noResultsDesc;
+            resetFiltersBtn.textContent = t.resetFiltersBtn;
+
+            const modalLabels = modal.querySelectorAll("h4.text-xs");
+            if (modalLabels.length >= 5) {
+                modalLabels[0].textContent = t.modalSeasonLabel;
+                modalLabels[1].textContent = t.modalSunLabel;
+                modalLabels[2].textContent = t.modalWaterLabel;
+                modalLabels[3].textContent = t.modalSoilLabel;
+                modalLabels[4].textContent = t.modalHarvestLabel;
+            }
+            const stepsHeading = modal.querySelector("h4.text-lg");
+            if (stepsHeading) stepsHeading.textContent = t.modalStepsTitle;
+            const tipHeading = document.querySelector("#modal-tip-box h4");
+            if (tipHeading) tipHeading.textContent = t.modalTipTitle;
+            modalEditShortcutBtn.textContent = t.modalEditBtn;
+            modalDoneBtn.textContent = t.modalDoneBtn;
+
+            const footerSpans = document.querySelectorAll("footer span");
+            const footerP = document.querySelector("footer p");
+            if (footerSpans[0]) footerSpans[0].textContent = t.footerBrand;
+            if (footerSpans[2]) footerSpans[2].textContent = t.footerDesc;
+            if (footerP) footerP.textContent = t.footerNote;
+        }
+
+        function setLanguage(lang, notify = false) {
+            currentLang = lang === "en" ? "en" : "ar";
+            localStorage.setItem(STORAGE_KEYS.LANGUAGE, currentLang);
+            applyLanguageUI();
+            renderPlants();
+            if (currentModalPlantId !== null) {
+                const activePlant = plantsDatabase.find(p => p.id === currentModalPlantId);
+                if (activePlant) openPlantModal(activePlant);
+            }
+            if (notify) {
+                showToast(UI_TEXT[currentLang].toastLangSwitched, "info");
+            }
+        }
+
+        /**
+         * تحميل البيانات من LocalStorage أو تهيئتها من JSON الافتراضي
+         */
+        function initDatabaseAndTokens() {
+            try {
+                const savedLang = localStorage.getItem(STORAGE_KEYS.LANGUAGE);
+                if (savedLang === "en" || savedLang === "ar") {
+                    currentLang = savedLang;
+                }
+
+                const savedPlants = localStorage.getItem(STORAGE_KEYS.PLANTS);
+                if (savedPlants) {
+                    const parsed = JSON.parse(savedPlants);
+                    plantsDatabase = Array.isArray(parsed) ? parsed : (parsed.plants || defaultPlantsJSON.plants);
+                } else {
+                    plantsDatabase = JSON.parse(JSON.stringify(defaultPlantsJSON.plants));
+                    savePlantsToStorage();
+                }
+
+                const savedTokens = localStorage.getItem(STORAGE_KEYS.TOKENS);
+                if (savedTokens) {
+                    classicTokens = JSON.parse(savedTokens);
+                } else {
+                    classicTokens = JSON.parse(JSON.stringify(DEFAULT_TOKENS));
+                    saveTokensToStorage();
+                }
+
+                const savedCustomPwd = localStorage.getItem(STORAGE_KEYS.CUSTOM_PASSWORD);
+                if (savedCustomPwd && savedCustomPwd.trim() !== "") {
+                    customManagerPassword = savedCustomPwd.trim();
+                }
+
+                // التحقق من وجود توكن في رابط الصفحة (?token=...)
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlToken = urlParams.get("token");
+                const savedSessionToken = localStorage.getItem(STORAGE_KEYS.ACTIVE_SESSION);
+
+                if (urlToken && isValidManagerCredential(urlToken.trim())) {
+                    activateManagerMode(urlToken.trim(), true);
+                } else if (savedSessionToken && isValidManagerCredential(savedSessionToken)) {
+                    activateManagerMode(savedSessionToken, false);
+                }
+            } catch (error) {
+                console.error("خطأ في قراءة قاعدة البيانات:", error);
+                plantsDatabase = JSON.parse(JSON.stringify(defaultPlantsJSON.plants));
+                classicTokens = JSON.parse(JSON.stringify(DEFAULT_TOKENS));
+            }
+        }
+
+        function savePlantsToStorage() {
+            localStorage.setItem(STORAGE_KEYS.PLANTS, JSON.stringify(plantsDatabase));
+        }
+
+        function saveTokensToStorage() {
+            localStorage.setItem(STORAGE_KEYS.TOKENS, JSON.stringify(classicTokens));
+        }
+
+        /**
+         * التحقق من صحة التوكن الكلاسيكي أو كلمة المرور السرية
+         */
+        function validateToken(tokenStr) {
+            return classicTokens.some(t => t.token === tokenStr);
+        }
+
+        function isValidManagerCredential(inputStr) {
+            if (!inputStr) return false;
+            const trimmed = inputStr.trim();
+            if (validateToken(trimmed)) return true;
+            if (trimmed === customManagerPassword) return true;
+            if (DEFAULT_SECRET_PASSWORDS.some(pwd => pwd.toLowerCase() === trimmed.toLowerCase())) return true;
+            return false;
+        }
+
+        /**
+         * فحص ما إذا كان النص المدخل في شريط البحث هو كلمة مرور المدير أو توكن كلاسيكي
+         */
+        function tryUnlockManagerFromSearch(rawInput, isEnterKey = false) {
+            const trimmed = rawInput.trim();
+            if (!trimmed) return false;
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+
+            if (isValidManagerCredential(trimmed)) {
+                // تفريغ شريط البحث فوراً حتى لا تبقى كلمة المرور ظاهرة
+                searchInput.value = "";
+                searchQuery = "";
+                clearSearchBtn.classList.add("hidden");
+
+                if (!isManagerMode) {
+                    const sessionLabel = validateToken(trimmed) ? trimmed : "Search-Password";
+                    activateManagerMode(sessionLabel, false);
+                    showToast(t.toastManagerUnlockedFromSearch, "success");
+                } else {
+                    showToast(t.toastManagerAlreadyActive, "info");
+                }
+
+                // تمرير سلس للأعلى لإظهار شريط أدوات المدير بوضوح
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                renderPlants();
+                return true;
+            }
+
+            if (isEnterKey && !isManagerMode && trimmed.toLowerCase() === "manager") {
+                searchInput.value = "";
+                searchQuery = "";
+                clearSearchBtn.classList.add("hidden");
+                renderPlants();
+                tokenErrorMsg.classList.add("hidden");
+                tokenInput.value = "";
+                tokenAuthModal.classList.remove("hidden");
+                setTimeout(() => tokenInput.focus(), 100);
+                return true;
+            }
+
+            return false;
+        }
+
+        /**
+         * تفعيل وضع المدير
+         */
+        function activateManagerMode(tokenStr, notify = true) {
+            isManagerMode = true;
+            activeTokenValue = tokenStr;
+            localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, tokenStr);
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+
+            // تحديث واجهة الزر العلوي وشريط المدير
+            managerToolbar.classList.remove("hidden");
+            managerToggleBtn.classList.remove("bg-botanical-sand/80", "text-botanical-dark");
+            managerToggleBtn.classList.add("bg-emerald-600", "text-white");
+            managerBtnText.textContent = t.managerActiveBtn;
+            managerLockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>`;
+            activeTokenBadge.textContent = tokenStr === "Search-Password" ? "وضع المدير (كلمة مرور البحث)" : `Token: ${tokenStr}`;
+            activeTokenBadge.classList.remove("hidden");
+
+            renderPlants();
+            if (notify) {
+                showToast(t.toastManagerActivated, "success");
+            }
+        }
+
+        /**
+         * إيقاف وضع المدير
+         */
+        function deactivateManagerMode() {
+            isManagerMode = false;
+            activeTokenValue = null;
+            localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+
+            // إزالة معامل ?token من الرابط إن وجد دون إعادة تحميل الصفحة
+            if (window.location.search.includes("token=")) {
+                const cleanUrl = window.location.pathname;
+                window.history.replaceState({}, document.title, cleanUrl);
+            }
+
+            managerToolbar.classList.add("hidden");
+            managerToggleBtn.classList.add("bg-botanical-sand/80", "text-botanical-dark");
+            managerToggleBtn.classList.remove("bg-emerald-600", "text-white");
+            managerBtnText.textContent = t.managerBtn;
+            managerLockIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>`;
+            activeTokenBadge.classList.add("hidden");
+
+            renderPlants();
+            showToast(t.toastManagerExited, "info");
+        }
+
+        /**
+         * دالة عرض البطاقات في الشبكة بناءً على الفئة والبحث وحالة المدير
+         */
+        function renderPlants() {
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+            const filteredPlants = plantsDatabase.filter(plant => {
+                const localized = getLocalizedPlant(plant);
+                const matchesCategory = currentCategory === "الكل" || plant.category === currentCategory || localized.category === currentCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchesSearch = q === "" ||
+                                      plant.name.toLowerCase().includes(q) ||
+                                      localized.name.toLowerCase().includes(q) ||
+                                      (plant.scientificName && plant.scientificName.toLowerCase().includes(q)) ||
+                                      plant.description.toLowerCase().includes(q) ||
+                                      localized.description.toLowerCase().includes(q) ||
+                                      plant.category.toLowerCase().includes(q) ||
+                                      localized.category.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            // تحديث عداد النباتات
+            const unitLabel = filteredPlants.length === 1 ? t.plantSingular : t.plantPlural;
+            plantsCountSpan.textContent = `${filteredPlants.length} ${unitLabel}`;
+
+            // تفريغ الشبكة
+            plantsGrid.innerHTML = "";
+
+            // إظهار أو إخفاء رسالة عدم وجود نتائج
+            if (filteredPlants.length === 0) {
+                noResultsDiv.classList.remove("hidden");
+                plantsGrid.classList.add("hidden");
+                return;
+            } else {
+                noResultsDiv.classList.add("hidden");
+                plantsGrid.classList.remove("hidden");
+            }
+
+            // إنشاء بطاقة لكل نبات
+            filteredPlants.forEach(rawPlant => {
+                const plant = getLocalizedPlant(rawPlant);
+                const card = document.createElement("article");
+                card.className = "group bg-white rounded-3xl overflow-hidden border border-botanical-sand shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer relative";
+                
+                // أزرار التحكم الخاصة بالمدير فوق البطاقة
+                const managerControlsHTML = isManagerMode ? `
+                    <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                        <button type="button" data-edit-id="${rawPlant.id}" class="edit-plant-btn w-9 h-9 rounded-xl bg-white/95 hover:bg-amber-500 text-botanical-dark hover:text-white shadow-md flex items-center justify-center transition-colors" title="تعديل النبات">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </button>
+                        <button type="button" data-delete-id="${rawPlant.id}" class="delete-plant-btn w-9 h-9 rounded-xl bg-white/95 hover:bg-rose-600 text-rose-600 hover:text-white shadow-md flex items-center justify-center transition-colors" title="حذف النبات">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                ` : "";
+
+                card.innerHTML = `
+                    ${managerControlsHTML}
+                    <!-- حاوية الصورة -->
+                    <div class="relative h-52 w-full bg-botanical-sage overflow-hidden">
+                        <img 
+                            src="${plant.image}" 
+                            alt="${plant.name}" 
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/2D6A4F/F9F8F4?text=${encodeURIComponent(plant.name)}';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white/90 backdrop-blur-sm text-botanical-primary text-xs font-extrabold shadow-sm">
+                            ${plant.category}
+                        </span>
+                    </div>
+
+                    <!-- محتوى البطاقة -->
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                                <h3 class="text-xl font-extrabold text-botanical-dark group-hover:text-botanical-primary transition-colors">
+                                    ${plant.name}
+                                </h3>
+                            </div>
+                            <p class="text-botanical-earth text-sm line-clamp-2 mb-4 leading-relaxed">
+                                ${plant.description}
+                            </p>
+                        </div>
+
+                        <!-- شريط معلومات سريع أسفل البطاقة -->
+                        <div class="pt-3 border-t border-botanical-sand flex items-center justify-between text-xs font-semibold text-botanical-earth/80">
+                            <span class="flex items-center gap-1.5 truncate max-w-[65%]">
+                                <svg class="w-4 h-4 text-botanical-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                <span class="truncate">${plant.season.split('(')[0]}</span>
+                            </span>
+                            <span class="text-botanical-primary font-bold group-hover:translate-x-[-4px] transition-transform flex items-center gap-1 shrink-0">
+                                ${t.cardHowToPlant}
+                                <svg class="w-3.5 h-3.5 ${currentLang === 'ar' ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                // فتح النافذة عند النقر على البطاقة
+                card.addEventListener("click", () => openPlantModal(rawPlant));
+                plantsGrid.appendChild(card);
+            });
+
+            // ربط أحداث التعديل والحذف إذا كان وضع المدير مفعلاً
+            if (isManagerMode) {
+                document.querySelectorAll(".edit-plant-btn").forEach(btn => {
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        const id = Number(btn.getAttribute("data-edit-id"));
+                        const plantToEdit = plantsDatabase.find(p => p.id === id);
+                        if (plantToEdit) openPlantFormModal(plantToEdit);
+                    });
+                });
+
+                document.querySelectorAll(".delete-plant-btn").forEach(btn => {
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        const id = Number(btn.getAttribute("data-delete-id"));
+                        const plantToDelete = plantsDatabase.find(p => p.id === id);
+                        if (plantToDelete) {
+                            openConfirmDialog(
+                                "حذف النبات",
+                                `هل أنت متأكد من حذف "${plantToDelete.name}" من قاعدة البيانات؟`,
+                                () => {
+                                    plantsDatabase = plantsDatabase.filter(p => p.id !== id);
+                                    savePlantsToStorage();
+                                    renderPlants();
+                                    showToast(`تم حذف "${plantToDelete.name}" بنجاح`, "info");
+                                }
+                            );
+                        }
+                    });
+                });
+            }
+        }
+
+        /**
+         * دالة فتح نافذة تفاصيل النبات
+         */
+        function openPlantModal(rawPlant) {
+            const plant = getLocalizedPlant(rawPlant);
+            const t = UI_TEXT[currentLang] || UI_TEXT.ar;
+            currentModalPlantId = rawPlant.id;
+            const modalImg = document.getElementById("modal-image");
+            modalImg.src = plant.image;
+            modalImg.alt = plant.name;
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/800x500/2D6A4F/F9F8F4?text=${encodeURIComponent(plant.name)}`;
+            };
+
+            document.getElementById("modal-category").textContent = plant.category;
+            const sciEl = document.getElementById("modal-scientific");
+            if (plant.scientificName) {
+                sciEl.textContent = plant.scientificName;
+                sciEl.classList.remove("hidden");
+            } else {
+                sciEl.classList.add("hidden");
+            }
+
+            document.getElementById("modal-title").textContent = plant.name;
+            document.getElementById("modal-description").textContent = plant.description;
+            document.getElementById("modal-season").textContent = plant.season;
+            document.getElementById("modal-sun").textContent = plant.sun;
+            document.getElementById("modal-water").textContent = plant.water;
+            document.getElementById("modal-soil").textContent = plant.soil;
+            document.getElementById("modal-harvest").textContent = plant.harvestTime || t.modalHarvestFallback;
+            const howToContainer = document.getElementById("modal-howToPlant");
+            if (Array.isArray(plant.howToPlant)) {
+                howToContainer.innerHTML = `<ol class="list-decimal list-inside space-y-2">` +
+                    plant.howToPlant.map(step => `<li class="leading-relaxed">${step}</li>`).join("") +
+                    `</ol>`;
+            } else {
+                howToContainer.textContent = plant.howToPlant;
+            }
+
+            // عرض النصيحة الذهبية
+            const tipBox = document.getElementById("modal-tip-box");
+            if (plant.tip && plant.tip.trim() !== "") {
+                document.getElementById("modal-tip").textContent = plant.tip;
+                tipBox.classList.remove("hidden");
+            } else {
+                tipBox.classList.add("hidden");
+            }
+
+            // إظهار زر التعديل داخل النافذة للمدير
+            if (isManagerMode) {
+                modalEditShortcutBtn.classList.remove("hidden");
+            } else {
+                modalEditShortcutBtn.classList.add("hidden");
+            }
+
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        /**
+         * دالة إغلاق نافذة تفاصيل النبات
+         */
+        function closePlantModal() {
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+            currentModalPlantId = null;
+        }
+
+        /**
+         * فتح نموذج إضافة أو تعديل نبات
+         */
+        function openPlantFormModal(plant = null) {
+            const titleEl = document.getElementById("plant-form-title");
+            const idInput = document.getElementById("form-plant-id");
+
+            if (plant) {
+                titleEl.textContent = `تعديل بيانات: ${plant.name}`;
+                idInput.value = plant.id;
+                document.getElementById("form-name").value = plant.name;
+                document.getElementById("form-scientific").value = plant.scientificName || "";
+                document.getElementById("form-category").value = plant.category;
+                document.getElementById("form-image").value = plant.image;
+                formImagePreview.src = plant.image;
+                document.getElementById("form-description").value = plant.description;
+                document.getElementById("form-season").value = plant.season;
+                document.getElementById("form-sun").value = plant.sun;
+                document.getElementById("form-water").value = plant.water;
+                document.getElementById("form-soil").value = plant.soil;
+                document.getElementById("form-harvest").value = plant.harvestTime || "";
+                document.getElementById("form-howToPlant").value = Array.isArray(plant.howToPlant)
+                    ? plant.howToPlant.join("\n")
+                    : plant.howToPlant;
+                document.getElementById("form-tip").value = plant.tip || "";
+            } else {
+                titleEl.textContent = "إضافة نبات جديد إلى قاعدة البيانات";
+                plantCrudForm.reset();
+                idInput.value = "";
+                const defaultImg = "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80";
+                document.getElementById("form-image").value = defaultImg;
+                formImagePreview.src = defaultImg;
+            }
+
+            plantFormModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closePlantFormModal() {
+            plantFormModal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * نسخ نص إلى الحافظة باستخدام document.execCommand('copy') المتوافق مع بيئات iframe
+         */
+        function copyTextToClipboard(text, successMsg) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg, "success");
+            } catch (err) {
+                showToast("تعذر النسخ التلقائي، يرجى النسخ يدوياً", "error");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * عرض قائمة التوكنات الكلاسيكية داخل نافذة الإدارة
+         */
+        function renderTokensList() {
+            tokensListContainer.innerHTML = "";
+            classicTokens.forEach(item => {
+                const baseUrl = window.location.origin + window.location.pathname;
+                const magicLink = `${baseUrl}?token=${encodeURIComponent(item.token)}`;
+
+                const row = document.createElement("div");
+                row.className = "bg-white p-4 rounded-2xl border border-botanical-sand flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+                row.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-sm text-botanical-dark">${item.label}</span>
+                            <span class="text-[11px] text-botanical-earth/70 bg-botanical-sand/50 px-2 py-0.5 rounded">${item.createdAt}</span>
+                        </div>
+                        <code class="block text-xs font-mono font-bold text-botanical-primary select-all" dir="ltr">${item.token}</code>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" data-copy-token="${item.token}" class="copy-token-btn px-3 py-1.5 rounded-lg bg-botanical-sage hover:bg-botanical-primary hover:text-white text-botanical-dark text-xs font-bold transition-colors">
+                            نسخ التوكن
+                        </button>
+                        <button type="button" data-copy-link="${magicLink}" class="copy-link-btn px-3 py-1.5 rounded-lg bg-sky-100 hover:bg-sky-600 hover:text-white text-sky-800 text-xs font-bold transition-colors">
+                            نسخ الرابط المباشر
+                        </button>
+                        ${classicTokens.length > 1 ? `
+                            <button type="button" data-revoke-id="${item.id}" class="revoke-token-btn p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition-colors" title="حذف التوكن">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        ` : ""}
+                    </div>
+                `;
+                tokensListContainer.appendChild(row);
+            });
+
+            document.querySelectorAll(".copy-token-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    copyTextToClipboard(btn.getAttribute("data-copy-token"), "تم نسخ التوكن الكلاسيكي بنجاح");
+                });
+            });
+
+            document.querySelectorAll(".copy-link-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    copyTextToClipboard(btn.getAttribute("data-copy-link"), "تم نسخ رابط الدخول المباشر بنجاح");
+                });
+            });
+
+            document.querySelectorAll(".revoke-token-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-revoke-id");
+                    classicTokens = classicTokens.filter(t => t.id !== id);
+                    saveTokensToStorage();
+                    renderTokensList();
+                    showToast("تم إلغاء التوكن بنجاح", "info");
+                });
+            });
+        }
+
+        /**
+         * تصدير قاعدة البيانات كملف plants.json
+         */
+        function exportPlantsJSON() {
+            const exportPayload = {
+                meta: {
+                    title: "نباتات مصر - قاعدة البيانات الزراعية",
+                    exportedAt: new Date().toISOString(),
+                    totalPlants: plantsDatabase.length
+                },
+                plants: plantsDatabase
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportPayload, null, 2));
+            const downloadAnchor = document.createElement("a");
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "plants.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("تم تصدير ملف plants.json بنجاح", "success");
+        }
+
+        /**
+         * استيراد قاعدة بيانات من ملف JSON
+         */
+        function importPlantsJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedArray = Array.isArray(parsed) ? parsed : parsed.plants;
+
+                    if (!Array.isArray(importedArray) || importedArray.length === 0) {
+                        throw new Error("صيغة ملف JSON غير صالحة");
+                    }
+
+                    plantsDatabase = importedArray.map((item, idx) => ({
+                        id: item.id || Date.now() + idx,
+                        name: item.name || "نبات بدون اسم",
+                        scientificName: item.scientificName || "",
+                        category: item.category || "خضروات",
+                        season: item.season || "طوال العام",
+                        sun: item.sun || "شمس كاملة",
+                        water: item.water || "منتظم",
+                        soil: item.soil || "تربة جيدة الصرف",
+                        harvestTime: item.harvestTime || "",
+                        image: item.image || `https://placehold.co/600x400/2D6A4F/F9F8F4?text=${encodeURIComponent(item.name || 'نبات')}`,
+                        description: item.description || "",
+                        howToPlant: item.howToPlant || ["تُزرع البذور أو الشتلات في تربة رطبة جيدة الصرف."],
+                        tip: item.tip || ""
+                    }));
+
+                    savePlantsToStorage();
+                    renderPlants();
+                    showToast(`تم استيراد ${plantsDatabase.length} نبات من ملف JSON بنجاح!`, "success");
+                } catch (err) {
+                    showToast("حدث خطأ أثناء قراءة ملف JSON. تأكد من صحة تنسيق الملف.", "error");
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        // ==================== مستمعات الأحداث (Event Listeners) ====================
+
+        langToggleBtn.addEventListener("click", () => {
+            setLanguage(currentLang === "ar" ? "en" : "ar", true);
+        });
+
+        // البحث + التفعيل السري لوضع المدير عند كتابة كلمة المرور أو التوكن
+        searchInput.addEventListener("input", (e) => {
+            const val = e.target.value;
+            if (tryUnlockManagerFromSearch(val, false)) {
+                return;
+            }
+            searchQuery = val;
+            clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+            renderPlants();
+        });
+
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                if (tryUnlockManagerFromSearch(searchInput.value, true)) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            searchInput.focus();
+            renderPlants();
+        });
+
+        // أزرار الفئات
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove("bg-botanical-primary", "text-white", "shadow-sm");
+                    b.classList.add("bg-white", "text-botanical-earth", "border", "border-botanical-sand");
+                });
+
+                btn.classList.remove("bg-white", "text-botanical-earth", "border", "border-botanical-sand");
+                btn.classList.add("bg-botanical-primary", "text-white", "shadow-sm");
+
+                currentCategory = btn.getAttribute("data-category");
+                renderPlants();
+            });
+        });
+
+        // زر إعادة ضبط التصفية
+        resetFiltersBtn.addEventListener("click", () => {
+            searchInput.value = "";
+            searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            currentCategory = "الكل";
+            filterBtns[0].click();
+        });
+
+        // أحداث إغلاق نافذة التفاصيل
+        closeModalBtn.addEventListener("click", closePlantModal);
+        modalDoneBtn.addEventListener("click", closePlantModal);
+        modalBackdrop.addEventListener("click", closePlantModal);
+
+        modalEditShortcutBtn.addEventListener("click", () => {
+            const plant = plantsDatabase.find(p => p.id === currentModalPlantId);
+            closePlantModal();
+            if (plant) openPlantFormModal(plant);
+        });
+
+        // أحداث زر وضع المدير العلوي
+        managerToggleBtn.addEventListener("click", () => {
+            if (isManagerMode) {
+                managerToolbar.classList.toggle("hidden");
+            } else {
+                tokenErrorMsg.classList.add("hidden");
+                tokenInput.value = "";
+                tokenAuthModal.classList.remove("hidden");
+                setTimeout(() => tokenInput.focus(), 100);
+            }
+        });
+
+        // نسخ ولصق التوكن التجريبي
+        document.getElementById("copy-demo-token-btn").addEventListener("click", () => {
+            tokenInput.value = "EGYPT-PLANT-2026";
+            tokenErrorMsg.classList.add("hidden");
+            tokenInput.focus();
+        });
+
+        // إرسال نموذج التحقق من التوكن أو كلمة المرور
+        tokenAuthForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const enteredToken = tokenInput.value.trim();
+            if (isValidManagerCredential(enteredToken)) {
+                tokenAuthModal.classList.add("hidden");
+                const sessionLabel = validateToken(enteredToken) ? enteredToken : "Search-Password";
+                activateManagerMode(sessionLabel, true);
+            } else {
+                tokenErrorMsg.classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("close-auth-modal").addEventListener("click", () => tokenAuthModal.classList.add("hidden"));
+        document.getElementById("auth-modal-backdrop").addEventListener("click", () => tokenAuthModal.classList.add("hidden"));
+
+        // نافذة إدارة كلمة المرور السرية للبحث
+        const passwordManageModal = document.getElementById("password-manage-modal");
+        const customPwdInput = document.getElementById("custom-manager-password-input");
+
+        document.getElementById("open-password-modal-btn").addEventListener("click", () => {
+            customPwdInput.value = customManagerPassword;
+            passwordManageModal.classList.remove("hidden");
+            setTimeout(() => customPwdInput.focus(), 100);
+        });
+
+        document.getElementById("close-password-modal").addEventListener("click", () => passwordManageModal.classList.add("hidden"));
+        document.getElementById("password-modal-backdrop").addEventListener("click", () => passwordManageModal.classList.add("hidden"));
+
+        document.getElementById("update-password-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const newPwd = customPwdInput.value.trim();
+            if (!newPwd) return;
+            customManagerPassword = newPwd;
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_PASSWORD, customManagerPassword);
+            passwordManageModal.classList.add("hidden");
+            showToast("تم حفظ كلمة المرور السرية لشريط البحث بنجاح", "success");
+        });
+
+        // خروج المدير
+        logoutManagerBtn.addEventListener("click", deactivateManagerMode);
+
+        // إدارة التوكنات الكلاسيكية
+        document.getElementById("open-tokens-modal-btn").addEventListener("click", () => {
+            renderTokensList();
+            tokensManageModal.classList.remove("hidden");
+        });
+
+        document.getElementById("close-tokens-modal").addEventListener("click", () => tokensManageModal.classList.add("hidden"));
+        document.getElementById("tokens-modal-backdrop").addEventListener("click", () => tokensManageModal.classList.add("hidden"));
+
+        createTokenForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const label = newTokenLabelInput.value.trim();
+            if (!label) return;
+
+            const randomPart1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const randomPart2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const generatedToken = `EGYPT-${randomPart1}-${randomPart2}`;
+
+            classicTokens.unshift({
+                id: "tok-" + Date.now(),
+                label: label,
+                token: generatedToken,
+                createdAt: new Date().toISOString().split("T")[0]
+            });
+
+            saveTokensToStorage();
+            newTokenLabelInput.value = "";
+            renderTokensList();
+            showToast("تم توليد توكن كلاسيكي جديد بنجاح", "success");
+        });
+
+        // إضافة / تعديل نبات
+        document.getElementById("open-add-plant-btn").addEventListener("click", () => openPlantFormModal(null));
+        document.getElementById("close-form-modal").addEventListener("click", closePlantFormModal);
+        document.getElementById("cancel-form-btn").addEventListener("click", closePlantFormModal);
+        document.getElementById("form-modal-backdrop").addEventListener("click", closePlantFormModal);
+
+        // معاينة رابط الصورة الفورية وأزرار الصور الجاهزة
+        formImageInput.addEventListener("input", () => {
+            const url = formImageInput.value.trim();
+            if (url) {
+                formImagePreview.src = url;
+            }
+        });
+
+        formImagePreview.addEventListener("error", () => {
+            formImagePreview.src = "https://placehold.co/400x300/2D6A4F/F9F8F4?text=رابط+صورة";
+        });
+
+        document.querySelectorAll(".preset-img-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const imgUrl = btn.getAttribute("data-preset-img");
+                formImageInput.value = imgUrl;
+                formImagePreview.src = imgUrl;
+            });
+        });
+
+        // حفظ النبات في JSON
+        plantCrudForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById("form-plant-id").value;
+            const stepsRaw = document.getElementById("form-howToPlant").value
+                .split("\n")
+                .map(s => s.trim())
+                .filter(s => s !== "");
+
+            const plantObj = {
+                id: existingId ? Number(existingId) : Date.now(),
+                name: document.getElementById("form-name").value.trim(),
+                scientificName: document.getElementById("form-scientific").value.trim(),
+                category: document.getElementById("form-category").value,
+                image: document.getElementById("form-image").value.trim(),
+                description: document.getElementById("form-description").value.trim(),
+                season: document.getElementById("form-season").value.trim(),
+                sun: document.getElementById("form-sun").value.trim(),
+                water: document.getElementById("form-water").value.trim(),
+                soil: document.getElementById("form-soil").value.trim(),
+                harvestTime: document.getElementById("form-harvest").value.trim(),
+                howToPlant: stepsRaw.length > 0 ? stepsRaw : ["تُزرع في تربة خصبة جيدة الصرف مع الانتظام في الري."],
+                tip: document.getElementById("form-tip").value.trim()
+            };
+
+            if (existingId) {
+                const index = plantsDatabase.findIndex(p => p.id === Number(existingId));
+                if (index !== -1) {
+                    plantsDatabase[index] = plantObj;
+                    showToast(`تم تحديث بيانات "${plantObj.name}" في JSON`, "success");
+                }
+            } else {
+                plantsDatabase.unshift(plantObj);
+                showToast(`تمت إضافة "${plantObj.name}" إلى قاعدة البيانات بنجاح!`, "success");
+            }
+
+            savePlantsToStorage();
+            closePlantFormModal();
+            renderPlants();
+        });
+
+        // تصدير واستيراد واستعادة البيانات
+        document.getElementById("export-json-btn").addEventListener("click", exportPlantsJSON);
+        document.getElementById("import-json-input").addEventListener("change", importPlantsJSON);
+        document.getElementById("reset-db-btn").addEventListener("click", () => {
+            openConfirmDialog(
+                "استعادة البيانات الأصلية",
+                "سيتم استعادة قائمة النباتات الافتراضية وحذف أي إضافات غير مصدرة. هل تريد المتابعة؟",
+                () => {
+                    plantsDatabase = JSON.parse(JSON.stringify(defaultPlantsJSON.plants));
+                    savePlantsToStorage();
+                    renderPlants();
+                    showToast("تمت استعادة البيانات الافتراضية بنجاح", "info");
+                }
+            );
+        });
+
+        // إغلاق النوافذ بالضغط على زر Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (!modal.classList.contains("hidden")) closePlantModal();
+                if (!tokenAuthModal.classList.contains("hidden")) tokenAuthModal.classList.add("hidden");
+                if (!tokensManageModal.classList.contains("hidden")) tokensManageModal.classList.add("hidden");
+                if (!passwordManageModal.classList.contains("hidden")) passwordManageModal.classList.add("hidden");
+                if (!plantFormModal.classList.contains("hidden")) closePlantFormModal();
+            }
+        });
+
+        // التشغيل الأولي للتطبيق
+        initDatabaseAndTokens();
+        applyLanguageUI();
+        renderPlants();
+    </script>
+</body>
+</html>
